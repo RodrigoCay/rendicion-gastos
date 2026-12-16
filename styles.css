@@ -1,21 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* Tipografía y colores igual que la app Estado AA (Inter + azul marino) */
 :root {
-  --bg: #f4f6f8; --card: #fff; --text: #1d2733; --muted: #5d6b7a; --line: #dde3ea;
-  --primary: #1f5fa8; --primary-dark: #174a84; --ok: #1e7b45; --warn: #a66300; --err: #b42318;
+  --bg: #F8FAFC; --card: #fff; --text: #0F172A; --muted: #64748B; --line: #E2E8F0;
+  --primary: #1E3A8A; --primary-dark: #0F1E45; --ok: #15803D; --warn: #B45309; --err: #B91C1C;
   --radius: 10px;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.45; }
-header.top { background: var(--primary); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-header.top h1 { font-size: 1.15rem; margin: 0; font-weight: 600; }
+body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.45; }
+header.top { background: linear-gradient(135deg, #0F1E45 0%, #1E3A8A 60%, #2346A8 100%); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header.top h1 { font-size: 1.2rem; margin: 0; font-weight: 800; letter-spacing: -.01em; }
 header.top a, header.top button.link { color: #fff; opacity: .9; font-size: .9rem; background: none; border: 0; cursor: pointer; text-decoration: underline; }
 main { max-width: 980px; margin: 0 auto; padding: 18px 14px 80px; }
 main.wide { max-width: 1280px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
-.card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.card h2 { font-size: 1.1rem; margin: 0 0 12px; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 14px; }
-label { display: block; font-size: .85rem; color: var(--muted); font-weight: 500; }
+label { display: block; font-size: .85rem; color: #334155; font-weight: 600; }
 label .req { color: var(--err); }
-input, select, textarea { width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid #c5ced8; border-radius: 7px; font: inherit; background: #fff; color: var(--text); }
+input, select, textarea { width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 7px; font: inherit; background: #fff; color: var(--text); }
 input:focus, select:focus, textarea:focus { outline: 2px solid #9cc2ef; border-color: var(--primary); }
 input.invalid, select.invalid { border-color: var(--err); background: #fff6f5; }
 textarea { min-height: 64px; resize: vertical; }
@@ -27,7 +30,7 @@ textarea { min-height: 64px; resize: vertical; }
 .btn.danger { background: #fff; color: var(--err); border-color: #e3b4af; }
 .btn.small { padding: 5px 10px; font-size: .85rem; font-weight: 500; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
-.gasto { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #fafcfe; }
+.gasto { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #F8FAFC; }
 .gasto-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; }
 .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .thumb { position: relative; width: 74px; height: 74px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; font-size: .7rem; text-align: center; color: var(--muted); }
@@ -60,7 +63,7 @@ tr.click:hover td { background: #f5f9fe; }
 .toolbar label { min-width: 150px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
-.stat .v { font-size: 1.35rem; font-weight: 700; }
+.stat .v { font-size: 1.45rem; font-weight: 800; }
 .stat .l { font-size: .8rem; color: var(--muted); }
 dialog { border: 0; border-radius: 12px; padding: 0; width: min(1000px, 96vw); max-height: 92vh; }
 dialog::backdrop { background: rgba(15, 25, 40, .5); }
