@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de revisión — Rendición de gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Panel de revisión de rendiciones</h1>
+    <div><a href="index.html">Formulario</a> &nbsp; <button class="link hidden" id="salir">Cerrar sesión</button></div>
+  </header>
+
+  <main class="wide">
+    <div id="aviso-config" class="msg warn hidden">Falta completar <code>config.js</code> con los datos de Supabase (ver LEEME.md).</div>
+
+    <!-- Ingreso -->
+    <section id="login" class="card login hidden">
+      <h2>Ingreso administradores</h2>
+      <form id="form-login">
+        <label>Correo<input name="email" type="email" autocomplete="username" required></label><br>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><br>
+        <div id="login-err" class="msg err hidden"></div>
+        <button class="btn" style="width:100%">Ingresar</button>
+      </form>
+    </section>
+
+    <!-- Panel -->
+    <section id="panel" class="hidden">
+      <div id="no-admin" class="msg err hidden">Tu usuario no está registrado como administrador. Pide que agreguen tu correo a la tabla <code>administradores</code>.</div>
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <label>Estado<select id="f-estado"><option value="">Todos</option><option>Pendiente</option><option>Observada</option><option>Aprobada</option><option>Rechazada</option><option>Pagada</option></select></label>
+          <label>Empresa<select id="f-empresa"></select></label>
+          <label>Desde<input type="date" id="f-desde"></label>
+          <label>Hasta<input type="date" id="f-hasta"></label>
+          <label style="flex:1 1 200px">Buscar<input id="f-texto" placeholder="Nombre, RUT, folio, proveedor…"></label>
+          <button class="btn sec" id="recargar">Actualizar</button>
+          <button class="btn" id="exportar">Exportar a Excel</button>
+        </div>
+      </div>
+
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead><tr>
+            <th>Folio</th><th>Enviada</th><th>Solicitante</th><th class="hide-sm">Empresa</th><th class="hide-sm">Área / Zona</th>
+            <th class="hide-sm">Tipo</th><th class="num">Gastos</th><th class="num">Total</th><th>Estado</th><th title="Alertas">⚠</th>
+          </tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+        <p id="vacio" class="hint hidden">No hay rendiciones con estos filtros.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <div class="dlg-head"><strong id="dlg-titulo"></strong><button class="btn sec small" onclick="dlg.close()">Cerrar</button></div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

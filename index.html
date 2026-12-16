@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendición de gastos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Formulario de rendición de gastos</h1>
+    <a href="admin.html">Panel de revisión</a>
+  </header>
+
+  <main>
+    <div id="aviso-config" class="msg warn hidden">
+      La app aún no está conectada a la base de datos. Completa <code>config.js</code> con los datos de Supabase
+      (ver LEEME.md). Puedes revisar el formulario, pero no se podrá enviar.
+    </div>
+
+    <div id="exito" class="card hidden">
+      <h2>✅ Rendición enviada</h2>
+      <p>Tu rendición quedó registrada con el <strong>folio N° <span id="folio"></span></strong> por un total de <strong id="exito-total"></strong>.</p>
+      <p class="hint">Guarda este número para cualquier consulta. El área de administración revisará los respaldos.</p>
+      <button class="btn" onclick="location.reload()">Ingresar otra rendición</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div id="errores" class="msg err hidden"></div>
+
+      <section class="card">
+        <h2>1. Datos del solicitante</h2>
+        <div class="grid">
+          <label>Nombre completo <span class="req">*</span><input name="solicitante" autocomplete="name" required></label>
+          <label>RUT <span class="req">*</span><input name="rut" placeholder="12.345.678-9" required></label>
+          <label>Correo (opcional)<input name="email" type="email" autocomplete="email"></label>
+          <label>Empresa <span class="req">*</span><select name="empresa" required></select></label>
+          <label>Área <span class="req">*</span><select name="area" required></select></label>
+          <label>Zona <span class="req">*</span><select name="zona" required></select></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Tipo de rendición</h2>
+        <div class="grid">
+          <label>Tipo <span class="req">*</span><select name="tipo" required></select></label>
+          <label id="lbl-fondo" class="hidden">Fondo asignado ($)<input name="fondo_asignado" inputmode="numeric" placeholder="Ej: 100000"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Cuenta para el reembolso</h2>
+        <div class="grid">
+          <label>Banco <span class="req">*</span><select name="banco" required></select></label>
+          <label>Tipo de cuenta <span class="req">*</span><select name="tipo_cuenta" required></select></label>
+          <label>N° de cuenta <span class="req">*</span><input name="numero_cuenta" required></label>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="recordar" checked> Recordar mis datos en este dispositivo</label>
+      </section>
+
+      <section class="card">
+        <h2>4. Gastos</h2>
+        <p class="hint" style="margin-top:-6px">Agrega una línea por cada boleta, factura o comprobante, y adjunta su foto o PDF.</p>
+        <div id="gastos"></div>
+        <button type="button" class="btn sec" id="agregar">+ Agregar gasto</button>
+      </section>
+
+      <section class="card">
+        <h2>5. Observaciones (opcional)</h2>
+        <textarea name="observaciones" placeholder="Cualquier aclaración para quien revisa"></textarea>
+      </section>
+
+      <div class="total-bar">
+        <div><span class="hint">Total a rendir</span><br><strong id="total">$0</strong> <span id="saldo" class="hint"></span></div>
+        <button type="submit" class="btn" id="enviar">Enviar rendición</button>
+      </div>
+    </form>
+  </main>
+
+  <template id="tpl-gasto">
+    <div class="gasto">
+      <div class="gasto-head"><span class="n">Gasto 1</span><button type="button" class="btn danger small quitar">Quitar</button></div>
+      <div class="grid">
+        <label>Fecha <span class="req">*</span><input type="date" data-f="fecha" required></label>
+        <label>Concepto <span class="req">*</span><select data-f="concepto" required></select></label>
+        <label>Monto ($) <span class="req">*</span><input data-f="monto" inputmode="numeric" placeholder="Ej: 15000" required></label>
+        <label>Tipo de documento<select data-f="tipo_documento"></select></label>
+        <label>N° boleta / factura<input data-f="numero_documento"></label>
+        <label>RUT proveedor<input data-f="rut_proveedor" placeholder="76.123.456-7"></label>
+        <label>Razón social / proveedor<input data-f="razon_social"></label>
+        <label style="grid-column: 1 / -1">Descripción del gasto<input data-f="descripcion" placeholder="Ej: peaje ruta 5 Temuco–Victoria"></label>
+      </div>
+      <div style="margin-top:10px">
+        <label>Respaldo (foto o PDF) <span class="req">*</span>
+          <input type="file" accept="image/*,application/pdf" multiple class="archivos">
+        </label>
+        <div class="files"></div>
+        <label class="check" style="margin-top:8px"><input type="checkbox" data-f="sin_respaldo"> No tengo respaldo de este gasto (explícalo en la descripción)</label>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
