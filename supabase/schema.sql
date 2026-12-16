@@ -166,6 +166,12 @@ drop policy if exists "admin lee gastos" on public.gastos;
 create policy "admin lee gastos" on public.gastos
   for select to authenticated using (public.es_admin());
 
+-- Permisos de tabla (los proyectos nuevos de Supabase no los dan por defecto).
+-- Las políticas de arriba siguen limitando todo a los administradores.
+grant usage on schema public to anon, authenticated;
+grant select, update on public.rendiciones to authenticated;
+grant select on public.gastos, public.administradores to authenticated;
+
 revoke all on function public.crear_rendicion(jsonb) from public;
 grant execute on function public.crear_rendicion(jsonb) to anon, authenticated;
 grant execute on function public.es_admin() to anon, authenticated;
