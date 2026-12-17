@@ -118,7 +118,7 @@
       if (!form[k].value.trim()) marcar(form[k], `Falta: ${form[k].closest("label").firstChild.textContent.trim()}`);
     });
     if (!U.rutValido(form.rut.value)) marcar(form.rut, "El RUT del solicitante no es válido");
-    if (form.email.value && !form.email.checkValidity()) marcar(form.email, "El correo no es válido");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim())) marcar(form.email, "Falta un correo válido (ahí te avisaremos los cambios de estado)");
 
     const hoy = new Date().toISOString().slice(0, 10);
     [...cont.children].forEach((el, i) => {

@@ -77,3 +77,20 @@ Pendiente → Observada (falta algo) → Aprobada → Pagada · o Rechazada. Cad
 | `admin.html`, `admin.js` | Panel de revisión y exportación |
 | `common.js`, `styles.css` | Utilidades (validación de RUT, formatos) y estilos |
 | `supabase/schema.sql` | Tablas, seguridad y almacenamiento de respaldos |
+
+## Avisos por correo (opcional)
+
+- Cuando llega una rendición, se envía un aviso a administración (`aviso_nuevas`).
+- Cuando cambia el estado (Observada, Aprobada, Rechazada, Pagada), se avisa al solicitante. Por eso el correo es obligatorio en el formulario.
+
+Cómo activarlo (gratis, hasta 300 correos al día con Brevo):
+1. Crea una cuenta en https://www.brevo.com.
+2. **Senders, domains & dedicated IPs → Senders → Add a sender**: agrega el correo que aparecerá como remitente y confírmalo con el enlace que te llega.
+3. **SMTP & API → API Keys → Generate a new API key**. Cópiala.
+4. En Supabase, **SQL Editor**: pega `supabase/correos.sql`, completa el bloque CONFIGURACIÓN del final (API key, remitente y correo de aviso) y presiona **Run**.
+
+Para cambiar después un dato, por ejemplo el correo de aviso:
+```sql
+update public.config_correo set valor = 'otro@empresa.cl' where clave = 'aviso_nuevas';
+```
+Para ver si los correos salieron: `select status_code, content from net._http_response order by created desc limit 10;`
